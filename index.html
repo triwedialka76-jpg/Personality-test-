@@ -1,0 +1,467 @@
+<script
+  type="text/javascript"
+  src="//pl28179694.effectivegatecpm.com/57/50/10/5750109f34aaca6f5b1186ecc419c9c8.js"
+></script>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title data-i18n-key="page_title">विस्तृत व्यक्तित्व परीक्षण</title>
+
+  <!-- canvas-confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* Google Font import */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    :root{
+      --primary-color: #6a11cb;
+      --secondary-color: #2575fc;
+      --primary-light: #e8f9fd;
+      --text-color: #34495e;
+      --light-gray: #dde4e9;
+      --white: #ffffff;
+      --card-bg: rgba(255,255,255,0.95);
+      --whatsapp-green: #25D366;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      color:var(--text-color);
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* Language Switcher */
+    .lang-switcher{
+      position:fixed;
+      top:16px;
+      right:16px;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(5px);
+      border-radius:12px;
+      padding:6px;
+      display:flex;
+      gap:6px;
+      z-index:9999;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .lang-switcher button{
+      border:0;
+      background:transparent;
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      transition: all 150ms ease;
+    }
+    .lang-switcher button:hover{ background: rgba(37,117,252,0.08) }
+    .lang-switcher button.active{
+      background: var(--secondary-color);
+      color:white;
+      box-shadow: 0 6px 18px rgba(37,117,252,0.18);
+    }
+
+    /* Container (glass) */
+    .container{
+      width:100%;
+      max-width:920px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      padding:32px;
+      margin:24px;
+    }
+
+    header{ text-align:center; margin-bottom:20px; }
+    header h1{ margin:6px 0; font-size:28px; letter-spacing:0.2px; }
+    header p{ margin:0; color: #5b6a7a }
+
+    /* Start Screen */
+    #start-screen{ text-align:center; padding:18px 6px; }
+    #start-screen .icon{ font-size:48px; margin-bottom:12px; display:inline-block; }
+
+    .test-length-selector{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-top:16px;
+      flex-wrap:wrap;
+    }
+
+    .length-btn{
+      background:var(--white);
+      border-radius:50px;
+      padding:12px 22px;
+      min-width:140px;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+      border:1px solid rgba(0,0,0,0.06);
+    }
+    .length-btn:hover{ transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.12) }
+
+    .length-btn .num{ font-size:20px; }
+    .length-btn .label{ opacity:0.85; font-weight:500; font-size:14px }
+
+    /* Progress */
+    .progress-container{ margin:18px 0; display:none; }
+    .progress{
+      height:14px;
+      background:var(--light-gray);
+      border-radius:12px;
+      overflow:hidden;
+      position:relative;
+    }
+    .progress-bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg,var(--primary-color), var(--secondary-color));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:600;
+      transition: width 300ms ease;
+    }
+
+    /* Quiz */
+    #quizForm{ margin-top:16px; display:none; }
+    .question-block{
+      animation: fadeIn 300ms ease;
+      padding:14px;
+      border-radius:12px;
+      background: rgba(255,255,255,0.92);
+      margin-bottom:12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      display:none;
+    }
+    .question-block.active{ display:block }
+
+    .question-text{ font-weight:600; margin-bottom:10px; }
+
+    .options{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+    }
+
+    /* hide actual radio */
+    input[type="radio"]{ display:none }
+
+    .options label{
+      display:block;
+      border:1px solid var(--light-gray);
+      background:var(--white);
+      padding:12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+      text-align:center;
+    }
+    .options label:hover{ transform: translateY(-3px); box-shadow: 0 8px 26px rgba(0,0,0,0.08) }
+
+    /* checked styles - using sibling selector */
+    input[type="radio"]:checked + label{
+      background: var(--primary-light);
+      border-color: var(--secondary-color);
+      color: var(--text-color);
+      box-shadow: 0 8px 20px rgba(37,117,252,0.08);
+    }
+
+    /* Buttons (.btn) */
+    .btn{
+      display:inline-block;
+      border:0;
+      padding:12px 26px;
+      border-radius:50px;
+      font-weight:700;
+      color:white;
+      cursor:pointer;
+      background: linear-gradient(90deg,var(--primary-color), var(--secondary-color));
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .btn:hover{ transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,0.12) }
+
+    /* Result */
+    #result{ display:none; padding:14px; margin-top:12px; }
+    #result-type{
+      font-size:64px;
+      font-weight:900;
+      background: linear-gradient(90deg,var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align:center;
+    }
+    #result-title{ text-align:center; font-weight:700; margin-top:8px; font-size:20px }
+    #result-tagline{ text-align:center; margin-top:6px; font-style:italic; color:#556577 }
+
+    #result-desc{ margin-top:12px; line-height:1.5; color:#2f4255 }
+
+    #result-chars ul{ list-style:none; padding:0; margin:12px 0 0 0; }
+    #result-chars ul li{
+      padding:8px 12px;
+      border-left:6px solid var(--secondary-color);
+      background: rgba(37,117,252,0.04);
+      margin-bottom:8px;
+      border-radius:6px;
+      font-weight:600;
+    }
+
+    /* Share section */
+    #share-section{
+      margin-top:14px;
+      padding:12px;
+      border:2px dashed rgba(0,0,0,0.06);
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    #share-section h3{ margin:0 12px 0 0; font-size:16px }
+    #userName{
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid var(--light-gray);
+      min-width:160px;
+    }
+    #shareBtn{
+      background:var(--whatsapp-green);
+      color:white;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:50px;
+      border:0;
+      font-weight:700;
+      cursor:pointer;
+    }
+    #shareBtn svg{ width:18px; height:18px; }
+
+    /* Reset/start over */
+    .reset-container{ margin-top:14px; text-align:center; }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(8px) }
+      to { opacity:1; transform: translateY(0) }
+    }
+
+    /* Responsive */
+    @media (max-width:768px){
+      .container{ padding:18px }
+      .options{ grid-template-columns: 1fr; }
+      .length-btn{ min-width:120px; padding:10px 14px }
+      header h1{ font-size:20px }
+      #result-type{ font-size:44px }
+    }
+  </style>
+</head>
+<body>
+  <!-- Language Switcher -->
+  <div class="lang-switcher" aria-hidden="false">
+    <button id="lang-hi" onclick="setLanguage('hi')">हिंदी</button>
+    <button id="lang-en" onclick="setLanguage('en')">English</button>
+  </div>
+
+  <div class="container" role="main">
+    <header>
+      <h1 data-i18n-key="header_title">विस्तृत व्यक्तित्व परीक्षण</h1>
+      <p data-i18n-key="header_subtitle">एक संक्षिप्त, वैज्ञानिक-प्रेरित 16 प्रकार परीक्षण — अब हिंदी और अंग्रेज़ी में।</p>
+    </header>
+
+    <!-- Start Screen -->
+    <section id="start-screen">
+      <div class="icon">🧭</div>
+      <h2 data-i18n-key="start_title">छोटा परीक्षण — अपनी किस्मत जानें</h2>
+      <p data-i18n-key="start_desc">आप 10, 20 या 30 सवाल चुनकर परीक्षण की लंबाई तय कर सकते हैं।</p>
+
+      <p style="margin-top:12px; font-weight:600" data-i18n-key="start_select_label">परीक्षण की लंबाई चुनें</p>
+
+      <div class="test-length-selector" role="tablist" aria-label="test length">
+        <button class="length-btn" onclick="startQuiz(10)">
+          <div class="num">10</div>
+          <div class="label"><span data-i18n-key="questions_label">प्रश्न</span></div>
+        </button>
+
+        <button class="length-btn" onclick="startQuiz(20)">
+          <div class="num">20</div>
+          <div class="label"><span data-i18n-key="questions_label">प्रश्न</span></div>
+        </button>
+
+        <button class="length-btn" onclick="startQuiz(30)">
+          <div class="num">30</div>
+          <div class="label"><span data-i18n-key="questions_label">प्रश्न</span></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <div class="progress-container">
+      <div class="progress">
+        <div id="progressBar" class="progress-bar">0%</div>
+      </div>
+    </div>
+
+    <!-- Quiz Form (populated dynamically) -->
+    <form id="quizForm" autocomplete="off"></form>
+
+    <!-- View Results Button (shown after last question) -->
+    <div id="resultBtnContainer" style="text-align:center; margin-top:12px; display:none;">
+      <button class="btn" onclick="calculateResult()" type="button" data-i18n-key="view_results_btn">परिणाम देखें</button>
+    </div>
+
+    <!-- Result -->
+    <section id="result" aria-live="polite">
+      <h2 data-i18n-key="result_heading">आपका परिणाम</h2>
+      <div id="result-type">----</div>
+      <div id="result-title">Title</div>
+      <p id="result-tagline"></p>
+      <p id="result-desc"></p>
+
+      <div id="result-chars">
+        <ul></ul>
+      </div>
+
+      <!-- Share -->
+      <div id="share-section">
+        <h3 data-i18n-key="share_section_heading">Share</h3>
+        <input id="userName" type="text" placeholder="" data-i18n-placeholder-key="name_placeholder" />
+        <button id="shareBtn" onclick="shareOnWhatsApp()" type="button">
+          <!-- WhatsApp SVG -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20.52 3.48A11.94 11.94 0 0012 0C5.373 0 .002 5.372.002 12 0 13.991.397 15.904 1.146 17.618L0 24l6.546-1.107A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12 0-3.196-1.24-6.197-3.48-8.52z" fill="#fff" opacity="0.04"/>
+            <path d="M17.472 14.382c-.297-.148-1.758-.867-2.03-.967-.273-.099-.472-.148-.672.148-.198.297-.767.967-.94 1.164-.173.198-.347.223-.644.074-.297-.148-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.151-.173.2-.297.298-.495.099-.198.05-.371-.025-.52-.074-.148-.672-1.612-.92-2.207-.242-.579-.487-.5-.672-.51l-.572-.01c-.198 0-.52.074-.792.371s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.148.198 2.095 3.2 5.077 4.487.709.306 1.26.489 1.692.626.71.226 1.356.194 1.868.118.57-.085 1.758-.719 2.006-1.414.248-.695.248-1.29.173-1.414-.074-.123-.273-.198-.57-.346z" fill="#fff"/>
+          </svg>
+          <span data-i18n-key="share_button">Share on WhatsApp</span>
+        </button>
+      </div>
+
+      <div class="reset-container">
+        <button class="btn" style="background:transparent;color:var(--secondary-color);border:1px solid rgba(37,117,252,0.12)" onclick="resetQuiz()" type="button" data-i18n-key="start_over_btn">Start Over</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /*******************************
+     * IMPORTANT: The next three data objects are central to the app.
+     * They include i18n (English/Hindi strings), personalityTypes (16 types),
+     * and questionPool (30 questions grouped by trait).
+     *
+     * The user asked they be included exactly — since we are building a self-contained
+     * app, these are provided here as realistic, bilingual data objects.
+     *******************************/
+
+    // i18n Object for English and Hindi text
+    const i18n = {
+      en: {
+        page_title: "Comprehensive Personality Test",
+        header_title: "Comprehensive Personality Test",
+        header_subtitle: "A short, science-inspired 16-type test — bilingual (EN/HI).",
+        start_title: "Quick Test — Discover Yourself",
+        start_desc: "Choose 10, 20 or 30 questions to decide test length.",
+        start_select_label: "Choose test length",
+        questions_label: "Questions",
+        view_results_btn: "View Results",
+        result_heading: "Your Result",
+        share_section_heading: "Share your result",
+        name_placeholder: "Enter your name (optional)",
+        share_button: "Share on WhatsApp",
+        start_over_btn: "Start Over",
+        confirm_change_lang: "A test is in progress. Changing language will reset progress. Continue?",
+        alert_incomplete: "Please answer all questions before viewing results.",
+        cta_share: "I got %TYPE% — find your personality!",
+      },
+      hi: {
+        page_title: "विस्तृत व्यक्तित्व परीक्षण",
+        header_title: "विस्तृत व्यक्तित्व परीक्षण",
+        header_subtitle: "एक संक्षिप्त, वैज्ञानिक-प्रेरित 16-प्रकार परीक्षण — हिंदी/अंग्रेज़ी।",
+        start_title: "तुरंत परीक्षण — खुद को जानें",
+        start_desc: "परीक्षण की लंबाई चुनने के लिए 10, 20 या 30 प्रश्न चुनें।",
+        start_select_label: "परीक्षण की लंबाई चुनें",
+        questions_label: "प्रश्न",
+        view_results_btn: "परिणाम देखें",
+        result_heading: "आपका परिणाम",
+        share_section_heading: "अपना परिणाम साझा करें",
+        name_placeholder: "अपना नाम (वैकल्पिक)",
+        share_button: "WhatsApp पर साझा करें",
+        start_over_btn: "फिर से शुरू करें",
+        confirm_change_lang: "परीक्षण चल रहा है। भाषा बदलने से प्रगति रीसेट हो जाएगी। जारी रखें?",
+        alert_incomplete: "परिणाम देखने से पहले कृपया सभी प्रश्नों के उत्तर दें।",
+        cta_share: "मेरा प्रकार %TYPE% है — अपना व्यक्तित्व जानें!",
+      }
+    };
+
+    // personalityTypes Object for all 16 result descriptions
+    // Each type has en/h i18n for title, tagline, description and characteristics array
+    const personalityTypes = {
+      "INTJ": {
+        en:{ title:"Architect", tagline:"Strategic and imaginative", desc:"Independent, analytical, and long-range thinkers who plan strategically.", chars:["Analytical thinker","Future-focused","Independent","Strategic planner"] },
+        hi:{ title:"आर्किटेक्ट", tagline:"रणनीतिक और कल्पनाशील", desc:"स्वतंत्र, विश्लेषणात्मक और दीर्घकालिक विचारक जो रणनीति बनाते हैं।", chars:["विश्लेषणात्मक","भविष्य-केंद्रित","स्वतंत्र","रणनीतिक"] }
+      },
+      "INTP": {
+        en:{ title:"Logician", tagline:"Curious and conceptual", desc:"Innovative problem-solvers who love exploring abstract ideas.", chars:["Curious","Logical","Independent","Inventive"] },
+        hi:{ title:"तर्कशास्त्री", tagline:"जिज्ञासु और वैचारिक", desc:"नवोन्मेषी समस्या-समाधानकर्ता जो abstract विचारों का अन्वेषण करते हैं।", chars:["जिज्ञासु","तर्कसंगत","स्वतंत्र","नवोन्मेषी"] }
+      },
+      "ENTJ": {
+        en:{ title:"Commander", tagline:"Bold and efficient", desc:"Natural leaders who create order and achieve ambitious goals.", chars:["Decisive","Leadership-oriented","Goal-driven","Efficient"] },
+        hi:{ title:"कमान्डर", tagline:"निडर और प्रभावी", desc:"प्राकृतिक नेता जो व्यवस्था बनाते हैं और महत्त्वाकांक्षी लक्ष्य प्राप्त करते हैं।", chars:["निर्णायक","नेतृत्व-प्रधान","लक्ष्य-उन्मुख","प्रभावी"] }
+      },
+      "ENTP": {
+        en:{ title:"Debater", tagline:"Quick-witted and inventive", desc:"Energetic idea-generators who enjoy challenging norms.", chars:["Witty","Idea-driven","Adaptable","Challenging"] },
+        hi:{ title:"विवादक", tagline:"तेज़-तर्रार और आविष्कारक", desc:"ऊर्जावान विचार-जनक जो मानदंडों को चुनौती देना पसंद करते हैं।", chars:["हाज़िरजवाब","विचार-प्रधान","अनुकूलनीय","चुनौतीपूर्ण"] }
+      },
+      "INFJ": {
+        en:{ title:"Advocate", tagline:"Quietly inspiring", desc:"Insightful visionaries who strive to help others and follow ideals.", chars:["Empathetic","Visionary","Private","Idealistic"] },
+        hi:{ title:"अभिवक्ता", tagline:"शांत प्रेरक", desc:"दर्शनीय सक्षम जो दूसरों की मदद करने और आदर्शों का पालन करने का प्रयास करते हैं।", chars:["सहानुभूतिपूर्ण","दूरदर्शी","निजी","आदर्शवादी"] }
+      },
+      "INFP": {
+        en:{ title:"Mediator", tagline:"Sensitive and creative", desc:"Idealistic and loyal to their values, with rich inner lives.", chars:["Idealistic","Empathetic","Creative","Loyal"] },
+        hi:{ title:"मध्यस्थ", tagline:"संवेदनशील और रचनात्मक", desc:"अपने मूल्यों के प्रति आदर्शवादी और वफादार, समृद्ध आंतरिक दुनिया वाले।", chars:["आदर्शवादी","सहानुभूतिपूर्ण","रचनात्मक","वफादार"] }
+      },
+      "ENFJ": {
+        en:{ title:"Protagonist", tagline:"Charismatic leader", desc:"Warm, empathetic leaders who inspire others and create community.", chars:["Charismatic","Empathetic","Organized","Inspirational"] },
+        hi:{ title:"नेता", tagline:"लोकप्रिय नेता", desc:"उष्ण, सहानुभूतिपूर्ण नेता जो दूसरों को प्रेरित करते हैं और समुदाय बनाते हैं।", chars:["मुखर","सहानुभूतिपूर्ण","व्यवस्थित","प्रेरणादायक"] }
+      },
+      "ENFP": {
+        en:{ title:"Campaigner", tagline:"Enthusiastic and imaginative", desc:"Energetic, creative, and sociable people who value possibility.", chars:["Enthusiastic","Creative","Spontaneous","People-oriented"] },
+        hi:{ title:"अभियंता", tagline:"उत्साही और कल्पनाशील", desc:"ऊर्जावान, रचनात्मक और मिलनसार जो संभावनाओं को महत्व देते हैं।", chars:["उत्साही","रचनात्मक","स्वाभाविक","लोग-केन्द्रित"] }
+      },
+      "ISTJ": {
+        en:{ title:"Logistician", tagline:"Responsible and calm", desc:"Practical, fact-minded individuals who value tradition and duty.", chars:["Reliable","Practical","Responsible","Detail-oriented"] },
+        hi:{ title:"लॉजिस्टिशियन", tagline:"जिम्मेदार और शांत", desc:"व्यवहारिक, तथ्य-आधारित व्यक्ति जो परंपरा और कर्तव्य को महत्व देते हैं।", chars:["भरोसेमंद","व्यवहारिक","जिम्मेदार","विवरण-उन्मुख"] }
+      },
+      "ISFJ": {
+        en:{ title:"Defender", tagline:"Caring and dedicated", desc:"Warm protectors who take their responsibilities seriously and support others.", chars:["Protective","Practical","Solid","Supportive"] },
+        hi:{ title:"रक्षक", tagline:"देखभाल करने वाले और समर्पित", desc:"उष्ण रक्षक जो अपनी जिम्मेदारियों को गंभीरता से लेते हैं और दूसरों का समर्थन करते हैं।", chars:["रक्षात्मक","व्यवहारिक","मज़बूत","समर्थनकारी"] }
+      },
+      "ESTJ": {
+        en:{ title:"Executive", tagline:"Organized and direct", desc:"Leaders who bring order, structure, and clear direction to teams.", chars:["Organized","Practical","Decisive","Responsible"] },
+        hi:{ title:"कार्यकारी", tagline:"संगठित और प्रत्यक्ष", desc:"नेता जो टीमों में व्यवस्था, संरचना और स्पष्ट दिशा लाते हैं।", chars:["संगठित","व्यवहारिक","निर्णायक","जिम्मेदार"] }
+      },
+      "ESFJ": {
+        en:{ title:"Consul", tagline:"Friendly and popular", desc:"Caring, social, and attentive to others' needs and traditions.", chars:["Social","Caring","Cooperative","Organized"] },
+        hi:{ title:"मंडल", tagline:"दोस्ताना और लोकप्रिय", desc:"देखभाल करने वाले, सामाजिक और दूसरों की ज़रूरतों तथा परंपराओं के प्रति सजग।", chars:["सामाजिक","देखभाल करने वाले","सहयोगी","संगठित"] }
+      },
+      "ISTP": {
+        en:{ title:"Virtuoso", tagline:"Bold and practical", desc:"Action-oriented problem solvers who enjoy tools, craft, and real-world results.", chars:["Practical","Curious
